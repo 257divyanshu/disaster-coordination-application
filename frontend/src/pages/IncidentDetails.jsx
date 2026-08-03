@@ -1,0 +1,108 @@
+import { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
+
+import api from "../api/axios";
+
+export default function IncidentDetails() {
+
+    const { id } = useParams();
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    const [incident, setIncident] = useState(null);
+
+    useEffect(() => {
+
+        fetchIncident();
+
+    }, []);
+
+    const fetchIncident = async () => {
+
+        try {
+
+            const response = await api.get(`/incidents/${id}`);
+
+            setIncident(response.data.data);
+
+        } catch (err) {
+
+            console.log(err);
+
+        }
+
+    };
+
+    if (!incident) {
+
+        return <h1>Loading...</h1>;
+
+    }
+
+    return (
+
+        <div className="min-h-screen bg-slate-900 text-white p-8">
+
+            <div className="max-w-4xl mx-auto bg-slate-800 rounded-lg p-8">
+
+                <h1 className="text-4xl font-bold">
+
+                    {incident.title}
+
+                </h1>
+
+                <p className="mt-5">
+
+                    {incident.description}
+
+                </p>
+
+                <p className="mt-5">
+
+                    Location : {incident.location}
+
+                </p>
+
+                <p>
+
+                    People Affected : {incident.peopleAffected}
+
+                </p>
+
+                <p>
+
+                    Status : {incident.status}
+
+                </p>
+
+                <div className="mt-8 flex gap-4">
+
+                    <Link
+                        to={`/tasks/${incident._id}`}
+                        className="bg-blue-600 px-5 py-3 rounded"
+                    >
+                        View Tasks
+                    </Link>
+
+                    {
+                        user.role === "ngo" && (
+
+                            <Link
+                                to={`/create-task/${incident._id}`}
+                                className="bg-green-600 px-5 py-3 rounded"
+                            >
+                                Create Task
+                            </Link>
+
+                        )
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    );
+
+}
