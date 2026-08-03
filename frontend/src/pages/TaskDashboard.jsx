@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
+import Navbar from "../components/Navbar";
+
 import api from "../api/axios";
 
 export default function TaskDashboard() {
@@ -102,6 +104,10 @@ export default function TaskDashboard() {
     };
 
     return (
+
+        <>
+
+        <Navbar/>
 
         <div className="min-h-screen bg-slate-900 text-white p-8">
 
@@ -258,6 +264,8 @@ export default function TaskDashboard() {
             </div>
 
         </div>
+
+        </>
 
     );
 

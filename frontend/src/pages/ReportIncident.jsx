@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import Navbar from "../components/Navbar";
+
 import api from "../api/axios";
 
 export default function ReportIncident() {
@@ -61,6 +63,10 @@ export default function ReportIncident() {
 
     return (
 
+        <>
+
+        <Navbar/>
+
         <div className="min-h-screen flex justify-center items-center">
 
             <form
@@ -112,6 +118,8 @@ export default function ReportIncident() {
             </form>
 
         </div>
+
+        </>
 
     );
 

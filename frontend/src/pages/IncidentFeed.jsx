@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import Navbar from "../components/Navbar";
+
 import api from "../api/axios";
 
 export default function IncidentFeed() {
@@ -30,6 +32,10 @@ export default function IncidentFeed() {
     };
 
     return (
+
+        <>
+        
+        <Navbar/>
 
         <div className="min-h-screen bg-slate-900 text-white p-8">
 
@@ -97,6 +103,8 @@ export default function IncidentFeed() {
             </div>
 
         </div>
+
+        </>
 
     );
 

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
+import Navbar from "../components/Navbar";
+
 import api from "../api/axios";
 
 export default function CreateTask() {
@@ -62,6 +64,10 @@ export default function CreateTask() {
     };
 
     return (
+
+        <>
+        
+        <Navbar/>
 
         <div className="min-h-screen flex justify-center items-center">
 
@@ -125,6 +131,8 @@ export default function CreateTask() {
             </form>
 
         </div>
+
+        </>
 
     );
 
