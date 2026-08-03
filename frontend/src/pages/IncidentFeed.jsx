@@ -34,75 +34,89 @@ export default function IncidentFeed() {
     return (
 
         <>
-        
-        <Navbar/>
 
-        <div className="min-h-screen bg-slate-900 text-white p-8">
+            <Navbar />
 
-            <div className="max-w-5xl mx-auto">
+            <div className="min-h-screen bg-slate-900 text-white p-8">
 
-                <div className="flex justify-between items-center mb-8">
+                <div className="max-w-5xl mx-auto">
 
-                    <h1 className="text-4xl font-bold">
+                    <div className="flex justify-between items-center mb-8">
 
-                        Incident Feed
+                        <h1 className="text-4xl font-bold">
 
-                    </h1>
+                            Incident Feed
 
-                    <Link
-                        to="/report-incident"
-                        className="bg-blue-600 px-5 py-2 rounded"
-                    >
-                        Report Incident
-                    </Link>
+                        </h1>
 
-                </div>
+                        <Link
+                            to="/report-incident"
+                            className="bg-blue-600 px-5 py-2 rounded"
+                        >
+                            Report Incident
+                        </Link>
 
-                <div className="space-y-5">
+                    </div>
 
                     {
-                        incidents.map((incident) => (
+                        incidents.length === 0 && (
 
-                            <Link
-                                key={incident._id}
-                                to={`/incidents/${incident._id}`}
-                                className="block bg-slate-800 p-5 rounded-lg hover:bg-slate-700"
-                            >
+                            <h2 className="text-center text-xl text-gray-400 mb-6">
 
-                                <h2 className="text-2xl font-semibold">
+                                No incidents reported yet.
 
-                                    {incident.title}
+                            </h2>
 
-                                </h2>
-
-                                <p className="mt-2">
-
-                                    {incident.location}
-
-                                </p>
-
-                                <p>
-
-                                    {incident.peopleAffected} people affected
-
-                                </p>
-
-                                <p className="mt-2 text-sm">
-
-                                    Status : {incident.status}
-
-                                </p>
-
-                            </Link>
-
-                        ))
+                        )
                     }
+
+                    <div className="space-y-5">
+
+                        {
+
+                            incidents.map((incident) => (
+
+                                <Link
+                                    key={incident._id}
+                                    to={`/incidents/${incident._id}`}
+                                    className="block bg-slate-800 p-5 rounded-lg hover:bg-slate-700"
+                                >
+
+                                    <h2 className="text-2xl font-semibold">
+
+                                        {incident.title}
+
+                                    </h2>
+
+                                    <p className="mt-2">
+
+                                        {incident.location}
+
+                                    </p>
+
+                                    <p>
+
+                                        {incident.peopleAffected} people affected
+
+                                    </p>
+
+                                    <p className="mt-2 text-sm">
+
+                                        Status : {incident.status}
+
+                                    </p>
+
+                                </Link>
+
+                            ))
+
+                        }
+
+                    </div>
 
                 </div>
 
             </div>
-
-        </div>
 
         </>
 
